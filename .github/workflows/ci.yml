@@ -13,11 +13,6 @@ jobs:
       - name: Clone repository
         uses: actions/checkout@v4
 
-      - name: Setup Deno
-        uses: denoland/setup-deno@v2
-        with:
-          deno-version: v2.x
-
       - name: Install yt-dlp and ffmpeg
         run: |
           pipx install "yt-dlp[default]"
@@ -31,7 +26,7 @@ jobs:
           git config --local user.name "迷渡"
           git remote set-url origin https://${{ github.actor }}:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}
           git pull --rebase
-          yt-dlp --config-location config.txt
+          yt-dlp --no-js-runtimes --js-runtimes node --config-location config.txt
           git add .
           git diff --cached --quiet || git commit -m "download youtube video"
           git push
