@@ -1,3 +1,6 @@
+> [!WARNING]
+> ⚠️ **本项目目前已无法下载 YouTube 视频。** 由于 YouTube 对 GitHub Actions 所在的云机房 IP（Azure / AWS）进行风控，服务器上的匿名下载请求会被要求登录验证而失败。具体原因和替代方案说明请见 [#57 中的回复](https://github.com/justjavac/github-actions-youtube-dl/issues/57#issuecomment-7991776065)。
+
 # github-actions-youtube-dl
 
 使用 GitHub Actions 下载 YouTube 视频。
